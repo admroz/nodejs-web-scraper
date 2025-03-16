@@ -8,7 +8,11 @@ const main = async () => {
   const origins = ["GDN", "POZ", "BZG"]
   const destinations = ["STN", "LTN"]
   const departureDates = ["2025-04-30", "2025-05-01", "2025-05-02"]
+  // const departureDates = ["2025-06-05", "2025-06-06"]
+  // const departureDates = ["2025-04-17", "2025-04-18", "2025-04-19"]
   const arrivalDates = ["2025-05-03", "2025-05-04"]
+  // const arrivalDates = ["2025-06-08", "2025-06-09"]
+  // const arrivalDates = ["2025-04-21", "2025-04-22"]
   const numPassangers = 1
 
   const csvFilePrefix = "londyn-majowka-2025-"
