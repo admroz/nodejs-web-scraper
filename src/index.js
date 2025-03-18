@@ -1,26 +1,38 @@
 // src/index.js
 const { getFlightData } = require("./scraper")
+const fs = require("fs")
+const path = require("path")
 const cliProgress = require("cli-progress")
 const createCsvWriter = require("csv-writer").createObjectCsvWriter
+const yargs = require("yargs/yargs")
+const { hideBin } = require("yargs/helpers")
+
+const GBP_RATE = 5.03
+const EUR_RATE = 4.55
 
 const main = async () => {
   let records = []
-  const origins = ["GDN", "POZ", "BZG"]
-  const destinations = ["STN", "LTN"]
-  const departureDates = ["2025-04-30", "2025-05-01", "2025-05-02"]
-  // const departureDates = ["2025-06-05", "2025-06-06"]
-  // const departureDates = ["2025-04-17", "2025-04-18", "2025-04-19"]
-  const arrivalDates = ["2025-05-03", "2025-05-04"]
-  // const arrivalDates = ["2025-06-08", "2025-06-09"]
-  // const arrivalDates = ["2025-04-21", "2025-04-22"]
-  const numPassangers = 1
+  const argv = yargs(hideBin(process.argv)).argv
 
-  const csvFilePrefix = "londyn-majowka-2025-"
-  const csvFileFolder = "output/"
+  const origins = argv.origins ? argv.origins.split(",") : ["GDN", "POZ", "BZG"]
+  const destinations = argv.destinations ? argv.destinations.split(",") : ["STN", "LTN"]
+  const departureDates = argv.departureDates ? argv.departureDates.split(",") : ["2025-04-30", "2025-05-01", "2025-05-02"]
+  const arrivalDates = argv.arrivalDates ? argv.arrivalDates.split(",") : ["2025-05-03", "2025-05-04"]
+  const numPassangers = argv.numPassangers || 1
+  const csvSubfolder = argv.csvSubfolder || "londyn-majowka-2025/"
+
+  const csvOutputFolder = "output/"
+
+  const subfolderPath = path.join(csvOutputFolder, csvSubfolder)
+  if (!fs.existsSync(subfolderPath)) {
+    fs.mkdirSync(subfolderPath, { recursive: true })
+  }
+
   const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/T/g, "-").slice(0, -5)
+  const filePath = path.join(subfolderPath, timestamp + ".csv")
 
   const csvWriter = createCsvWriter({
-    path: csvFileFolder + csvFilePrefix + timestamp + ".csv",
+    path: filePath,
     fieldDelimiter: ";",
     header: [
       { id: "date", title: "DEPARTURE DATE" },
@@ -87,7 +99,12 @@ async function getFlight(origin, destination, date, numPassangers) {
         price = price.slice(0, -2)
         price = price.replace(",", ".").replace(" ", "")
         price = Number.parseFloat(price)
-        price = price * 5.03
+        price = price * GBP_RATE
+      } else if (price.endsWith(" €")) {
+        price = price.slice(0, -2)
+        price = price.replace(",", ".").replace(" ", "")
+        price = Number.parseFloat(price)
+        price = price * EUR_RATE
       } else {
         price = price.replace(",", ".").replace(" ", "")
         price = Number.parseFloat(price)
