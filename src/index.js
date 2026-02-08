@@ -14,22 +14,45 @@ const main = async () => {
   let records = []
   const argv = yargs(hideBin(process.argv)).argv
 
-  const origins = argv.origins ? argv.origins.split(",") : ["GDN", "POZ", "BZG"]
-  const destinations = argv.destinations ? argv.destinations.split(",") : ["STN", "LTN"]
-  const departureDates = argv.departureDates ? argv.departureDates.split(",") : ["2025-04-30", "2025-05-01", "2025-05-02"]
-  const arrivalDates = argv.arrivalDates ? argv.arrivalDates.split(",") : ["2025-05-03", "2025-05-04"]
-  const numPassangers = argv.numPassangers || 1
-  const csvSubfolder = argv.csvSubfolder || "londyn-majowka-2025/"
+  // Wczytanie pliku konfiguracyjnego
+  const configPath = path.join(__dirname, "..", "config.json")
+  if (!fs.existsSync(configPath)) {
+    console.error("Brak pliku config.json! Utwórz plik konfiguracyjny.")
+    process.exit(1)
+  }
 
-  const csvOutputFolder = "output/"
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8"))
+  const tripName = argv.trip || argv._[0]
 
-  const subfolderPath = path.join(csvOutputFolder, csvSubfolder)
-  if (!fs.existsSync(subfolderPath)) {
-    fs.mkdirSync(subfolderPath, { recursive: true })
+  if (!tripName) {
+    console.log("Dostępne konfiguracje:")
+    Object.keys(config.trips).forEach((trip) => {
+      console.log(`  - ${trip}`)
+    })
+    console.log("\nUżycie: node src/index.js --trip=<nazwa> lub node src/index.js <nazwa>")
+    process.exit(0)
+  }
+
+  const tripConfig = config.trips[tripName]
+  if (!tripConfig) {
+    console.error(`Nie znaleziono konfiguracji dla: ${tripName}`)
+    console.log("Dostępne konfiguracje:", Object.keys(config.trips).join(", "))
+    process.exit(1)
+  }
+
+  const origins = tripConfig.origins
+  const destinations = tripConfig.destinations
+  const departureDates = tripConfig.departureDates
+  const arrivalDates = tripConfig.arrivalDates
+  const numPassangers = tripConfig.numPassengers || 1
+  const outputFolder = tripConfig.outputFolder
+
+  if (!fs.existsSync(outputFolder)) {
+    fs.mkdirSync(outputFolder, { recursive: true })
   }
 
   const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/T/g, "-").slice(0, -5)
-  const filePath = path.join(subfolderPath, timestamp + ".csv")
+  const filePath = path.join(outputFolder, timestamp + ".csv")
 
   const csvWriter = createCsvWriter({
     path: filePath,

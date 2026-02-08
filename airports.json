@@ -1,0 +1,21 @@
+{
+  "airports": {
+    "BZG": { "city": "Bydgoszcz", "country": "Polska" },
+    "GDN": { "city": "Gdańsk", "country": "Polska" },
+    "POZ": { "city": "Poznań", "country": "Polska" },
+    "WAW": { "city": "Warszawa Okęcie", "country": "Polska" },
+    "WMI": { "city": "Warszawa Modlin", "country": "Polska" },
+    "KTW": { "city": "Katowice", "country": "Polska" },
+    "STN": { "city": "Londyn Stansted", "country": "Wielka Brytania" },
+    "LTN": { "city": "Londyn Luton", "country": "Wielka Brytania" },
+    "BRI": { "city": "Bari", "country": "Włochy" },
+    "BDS": { "city": "Brindisi", "country": "Włochy" },
+    "BGY": { "city": "Bergamo", "country": "Włochy" },
+    "PSA": { "city": "Piza", "country": "Włochy" },
+    "FLR": { "city": "Florencja", "country": "Włochy" },
+    "MLA": { "city": "Malta", "country": "Malta" },
+    "CAG": { "city": "Cagliari", "country": "Włochy (Sardynia)" },
+    "OLB": { "city": "Olbia", "country": "Włochy (Sardynia)" },
+    "AHO": { "city": "Alghero", "country": "Włochy (Sardynia)" }
+  }
+}
