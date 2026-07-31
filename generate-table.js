@@ -5,6 +5,7 @@ const fs = require("fs")
 const path = require("path")
 
 const airports = require("./airports.json").airports
+const SEPARATOR_WIDTH = 65
 
 function formatTable(tripName, csvFolder) {
   // Sprawdź czy folder istnieje
@@ -22,13 +23,17 @@ function formatTable(tripName, csvFolder) {
   }
 
   const latestFile = path.join(csvFolder, files[0])
-  console.log(`\n📊 ${tripName.toUpperCase()}`)
-  console.log(`📁 ${files[0]}`)
-  console.log(`${"=".repeat(75)}\n`)
+  const output = []
+
+  output.push(`📊 ${tripName.toUpperCase()}`)
+  output.push(`📁 ${files[0]}`)
+  output.push("=".repeat(SEPARATOR_WIDTH))
+  output.push("")
 
   // Wczytaj dane z CSV
   const content = fs.readFileSync(latestFile, "utf8")
   const lines = content.split("\n").filter((line) => line.trim())
+  const headers = lines[0].split(";")
 
   // Pomiń nagłówek
   const dataLines = lines.slice(1)
@@ -40,12 +45,13 @@ function formatTable(tripName, csvFolder) {
     const parts = line.split(";")
     if (parts.length < 7) return
 
-    const date = parts[0]
-    const depTime = parts[1]
-    const arrTime = parts[2]
-    const origin = parts[3]
-    const dest = parts[4]
-    const price = parseFloat(parts[5])
+    const date = getCsvValue(headers, parts, "DEPARTURE DATE")
+    const depTime = getCsvValue(headers, parts, "DEPARTURE TIME")
+    const arrTime = getCsvValue(headers, parts, "ARRIVAL TIME")
+    const origin = getCsvValue(headers, parts, "ORIGIN")
+    const dest = getCsvValue(headers, parts, "DESTINATION")
+    const airline = getCsvValue(headers, parts, "AIRLINE") || "Ryanair"
+    const price = parseFloat(getCsvValue(headers, parts, "PRICE"))
 
     const route = `${origin} → ${dest}`
 
@@ -62,6 +68,7 @@ function formatTable(tripName, csvFolder) {
       price,
       origin,
       dest,
+      airline,
     })
   })
 
@@ -69,33 +76,37 @@ function formatTable(tripName, csvFolder) {
   const dates = Object.keys(flights).sort()
 
   dates.forEach((date) => {
-    console.log(`\n📅 ${formatDate(date)}`)
-    console.log(`${"-".repeat(75)}`)
+    output.push(`📅 ${formatDate(date)}`)
+    output.push("-".repeat(SEPARATOR_WIDTH))
 
     const routes = Object.keys(flights[date]).sort()
 
     routes.forEach((route) => {
-      const routeFlights = flights[date][route].sort((a, b) => a.price - b.price)
+      const routeFlights = flights[date][route]
 
       const origin = routeFlights[0].origin
       const dest = routeFlights[0].dest
       const originName = airports[origin]?.city || origin
       const destName = airports[dest]?.city || dest
 
-      // Najlepsze 3 oferty w jednej linii
-      const top3 = routeFlights.slice(0, 3)
-      const flightStr = top3
-        .map((f, idx) => {
-          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : "🥉"
-          return `${medal}${f.depTime}-${f.arrTime} ${f.price.toFixed(0)}zł`
+      routeFlights
+        .sort((a, b) => a.price - b.price)
+        .slice(0, 3)
+        .forEach((flight, index) => {
+          output.push(`  ${originName.padEnd(16)} → ${destName.padEnd(16)} ${formatFlight(flight, index)}`)
         })
-        .join("  ")
-
-      console.log(`  ${originName.padEnd(16)} → ${destName.padEnd(16)} ${flightStr}`)
     })
+
+    output.push("")
   })
 
-  console.log(`\n${"=".repeat(75)}\n`)
+  output.push("=".repeat(SEPARATOR_WIDTH))
+  process.stdout.write(`${output.join("\r\n")}\r\n`)
+}
+
+function getCsvValue(headers, parts, header) {
+  const index = headers.indexOf(header)
+  return index === -1 ? "" : parts[index]
 }
 
 function formatDate(dateStr) {
@@ -103,6 +114,12 @@ function formatDate(dateStr) {
   const days = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"]
   const dayName = days[date.getDay()]
   return `${dateStr} (${dayName})`
+}
+
+function formatFlight(flight, index) {
+  const medals = ["🥇", "🥈", "🥉"]
+  const times = [flight.depTime || "??:??", flight.arrTime || "??:??"].join("-")
+  return `${medals[index] || ""}${flight.airline} ${times} ${flight.price.toFixed(0)}zł`
 }
 
 // Główna funkcja

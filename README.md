@@ -1,6 +1,6 @@
-# Scraper Biletów Ryanair
+# Scraper Biletów Lotniczych
 
-Prosty scraper do zbierania cen biletów lotniczych z Ryanair oparty na Node.js i Puppeteer.
+Prosty scraper do zbierania cen biletów lotniczych z Ryanair i Wizzair oparty na Node.js.
 
 ## Instalacja
 
@@ -51,10 +51,11 @@ Wszystkie konfiguracje podróży znajdują się w pliku `config.json`.
 {
   "trips": {
     "nazwa-konfiguracji": {
+      "airlines": ["ryanair", "wizzair"],
       "origins": ["GDN", "POZ", "WMI"],
       "destinations": ["STN", "LTN"],
-      "departureDates": ["2025-04-30", "2025-05-01"],
-      "arrivalDates": ["2025-05-03", "2025-05-04"],
+      "departureDateRange": ["2025-04-30", "2025-05-01"],
+      "arrivalDateRange": ["2025-05-03", "2025-05-04"],
       "numPassengers": 1,
       "outputFolder": "output/nazwa-folderu"
     }
@@ -69,10 +70,11 @@ Wszystkie konfiguracje podróży znajdują się w pliku `config.json`.
 
 ```json
 "twoja-nowa-trasa": {
+  "airlines": ["ryanair", "wizzair"],
   "origins": ["GDN", "POZ"],
   "destinations": ["FCO", "CIA"],
-  "departureDates": ["2026-06-01", "2026-06-02"],
-  "arrivalDates": ["2026-06-08", "2026-06-09"],
+  "departureDateRange": ["2026-06-01", "2026-06-02"],
+  "arrivalDateRange": ["2026-06-08", "2026-06-09"],
   "numPassengers": 2,
   "outputFolder": "output/rzym-czerwiec-2026"
 }
@@ -88,10 +90,23 @@ Wyniki są zapisywane jako pliki CSV w folderze określonym w konfiguracji. Nazw
 
 - **origins** - lista kodów IATA lotnisk startowych
 - **destinations** - lista kodów IATA lotnisk docelowych
-- **departureDates** - lista dat wylotu (format: YYYY-MM-DD)
-- **arrivalDates** - lista dat powrotu (format: YYYY-MM-DD)
+- **departureDateRange** - zakres dat wylotu, inkluzywnie (format: `["YYYY-MM-DD", "YYYY-MM-DD"]`)
+- **arrivalDateRange** - zakres dat powrotu, inkluzywnie (format: `["YYYY-MM-DD", "YYYY-MM-DD"]`)
 - **numPassengers** - liczba pasażerów (domyślnie: 1)
+- **airlines** - lista linii do sprawdzenia: `ryanair`, `wizzair` (domyślnie: wszystkie obsługiwane linie)
 - **outputFolder** - folder na pliki CSV z wynikami
+
+## Wizzair
+
+Wizzair jest obsługiwany przez endpoint timetable API, a nie przez scrapowanie DOM. Przed pierwszym zapytaniem scraper automatycznie odczytuje aktualną wersję API z konfiguracji oficjalnej strony Wizzair i używa jej do końca procesu.
+
+W razie potrzeby możesz wyłączyć automatyczne wykrywanie i wymusić konkretną wersję zmienną środowiskową:
+
+```bash
+WIZZAIR_API_VERSION=29.7.1 ./run.sh londyn-czerwiec-2026
+```
+
+Jeśli wykrywanie jest chwilowo niedostępne, scraper używa zapasowej wersji API. Przy limitowaniu API Wizzair ponawia request z krótkim opóźnieniem i przechodzi dalej, jeśli dana trasa nadal zwraca błąd.
 
 ## Generowanie tabelki dla małżonki
 
@@ -114,11 +129,27 @@ Skrypt wyświetli:
 
 ## Mapowanie lotnisk
 
-Plik [airports.json](airports.json) zawiera mapowanie kodów IATA lotnisk na przyjazne nazwy miast. Możesz dodawać nowe lotniska w formacie:
+Plik [airports.json](airports.json) zawiera mapowanie kodów IATA lotnisk na przyjazne nazwy miast. Dla polskich lotnisk przechowuje też odległość i bazowy oraz buforowany czas dojazdu z Bydgoszczy, a także datowany szacunek parkingu.
 
 ```json
-"KOD": { "city": "Nazwa miasta", "country": "Kraj" }
+"POZ": {
+  "city": "Poznań",
+  "country": "Polska",
+  "travelFromBydgoszcz": {
+    "distanceKm": 155,
+    "driveTimeMinutes": 120,
+    "bufferedDriveTimeMinutes": 150
+  },
+  "parking": {
+    "estimatedCostPln": 200,
+    "durationDays": 7,
+    "updatedAt": "2026-07-23",
+    "source": "https://poznanairport.pl/parking/cennik/"
+  }
+}
 ```
+
+Ogólne założenia podróży znajdują się w [travel-profile.json](travel-profile.json): domyślne 2 osoby i 2 bagaże rejestrowane, szacunkowe opłaty bagażowe, dopuszczalne godziny wyjazdu i powrotu do domu, reguła bufora drogowego, wartość czasu, koszt hotelu oraz cena paliwa. Skill analityczny odświeża paliwo po 30 dniach, a bagaż i parkingi po 90 dniach lub wcześniej, jeśli cena może zmienić rekomendację.
 
 ## Stare skrypty
 

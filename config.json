@@ -3,50 +3,118 @@
     "londyn-majowka-2025": {
       "origins": ["GDN", "POZ", "BZG"],
       "destinations": ["STN", "LTN"],
-      "departureDates": ["2025-04-30", "2025-05-01", "2025-05-02"],
-      "arrivalDates": ["2025-05-03", "2025-05-04"],
+      "departureDateRange": ["2025-04-30", "2025-05-02"],
+      "arrivalDateRange": ["2025-05-03", "2025-05-04"],
       "numPassengers": 1,
       "outputFolder": "output/londyn-majowka-2025"
     },
     "apulia-wrzesien-2025": {
       "origins": ["GDN", "POZ", "WMI"],
       "destinations": ["BRI", "BDS"],
-      "departureDates": ["2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23"],
-      "arrivalDates": ["2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28"],
+      "departureDateRange": ["2025-09-20", "2025-09-23"],
+      "arrivalDateRange": ["2025-09-25", "2025-09-28"],
       "numPassengers": 1,
       "outputFolder": "output/apulia-wrzesień-2025"
+    },
+    "apulia-czerwiec-2026": {
+      "origins": ["GDN", "POZ", "WMI"],
+      "destinations": ["BRI", "BDS"],
+      "departureDateRange": ["2026-06-03", "2026-06-05"],
+      "arrivalDateRange": ["2026-06-06", "2026-06-09"],
+      "numPassengers": 1,
+      "outputFolder": "output/apulia-czerwiec-2026"
+    },
+    "edynburg-sierpien-2026": {
+      "origins": ["GDN", "POZ", "WMI"],
+      "destinations": ["EDI"],
+      "departureDateRange": ["2026-08-13", "2026-08-15"],
+      "arrivalDateRange": ["2026-08-21", "2026-08-23"],
+      "numPassengers": 1,
+      "outputFolder": "output/edynburg-sierpień-2026"
+    },
+    "bilbao-wrzesien-2026": {
+      "airlines": ["wizzair"],
+      "origins": ["WAW"],
+      "destinations": ["BIO"],
+      "departureDateRange": ["2026-09-06", "2026-09-20"],
+      "arrivalDateRange": ["2026-09-13", "2026-09-27"],
+      "numPassengers": 1,
+      "outputFolder": "output/bilbao-wrzesień-2026"
+    },
+    "sycylia-wrzesien-2026": {
+      "origins": ["GDN", "POZ", "WMI", "WAW"],
+      "destinations": ["CTA", "PMO"],
+      "departureDateRange": ["2026-09-05", "2026-09-08"],
+      "arrivalDateRange": ["2026-09-12", "2026-09-15"],
+      "numPassengers": 1,
+      "outputFolder": "output/sycylia-wrzesień-2026"
+    },
+    "malta-2026": {
+      "origins": ["WRO", "POZ", "GDN", "WAW", "WMI", "KTW"],
+      "destinations": ["MLA"],
+      "departureDateRange": ["2026-09-05", "2026-09-07"],
+      "arrivalDateRange": ["2026-09-11", "2026-09-14"],
+      "numPassengers": 2,
+      "outputFolder": "output/malta-2026"
+    },
+    "londyn-czerwiec-2026": {
+      "airlines": ["ryanair", "wizzair"],
+      "origins": ["POZ"],
+      "destinations": ["LTN"],
+      "departureDateRange": ["2026-06-04", "2026-06-04"],
+      "arrivalDateRange": ["2026-06-07", "2026-06-07"],
+      "numPassengers": 1,
+      "outputFolder": "output/londyn-czerwiec-2026"
     },
     "bergamo-wielkanoc-2025": {
       "origins": ["GDN", "POZ", "WMI"],
       "destinations": ["BGY"],
-      "departureDates": ["2025-04-18", "2025-04-19"],
-      "arrivalDates": ["2025-04-21", "2025-04-22"],
+      "departureDateRange": ["2025-04-18", "2025-04-19"],
+      "arrivalDateRange": ["2025-04-21", "2025-04-22"],
       "numPassengers": 1,
       "outputFolder": "output/bergamo-wielkanoc-2025"
     },
     "toskania-wielkanoc-2025": {
       "origins": ["GDN", "POZ", "WMI"],
       "destinations": ["PSA", "FLR"],
-      "departureDates": ["2025-04-18", "2025-04-19"],
-      "arrivalDates": ["2025-04-21", "2025-04-22"],
+      "departureDateRange": ["2025-04-18", "2025-04-19"],
+      "arrivalDateRange": ["2025-04-21", "2025-04-22"],
       "numPassengers": 1,
       "outputFolder": "output/toskania-wielkanoc-2025"
     },
     "malta-wielkanoc-2025": {
       "origins": ["GDN", "POZ", "WMI"],
       "destinations": ["MLA"],
-      "departureDates": ["2025-04-18", "2025-04-19"],
-      "arrivalDates": ["2025-04-21", "2025-04-22"],
+      "departureDateRange": ["2025-04-18", "2025-04-19"],
+      "arrivalDateRange": ["2025-04-21", "2025-04-22"],
       "numPassengers": 1,
       "outputFolder": "output/malta-wielkanoc-2025"
     },
     "sardynia-sierpien-2026": {
       "origins": ["KTW", "POZ", "WMI"],
       "destinations": ["CAG", "OLB", "AHO"],
-      "departureDates": ["2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-15"],
-      "arrivalDates": ["2026-08-16", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-22", "2026-08-23"],
+      "departureDateRange": ["2026-08-01", "2026-08-15"],
+      "arrivalDateRange": ["2026-08-08", "2026-08-23"],
       "numPassengers": 1,
       "outputFolder": "output/sardynia-sierpień-2026"
+    },
+    "sardynia-sierpien-2026-ryanair": {
+      "airlines": ["ryanair"],
+      "origins": ["KTW", "POZ", "WMI"],
+      "destinations": ["CAG", "OLB", "AHO"],
+      "departureDateRange": ["2026-08-01", "2026-08-15"],
+      "arrivalDateRange": ["2026-08-08", "2026-08-23"],
+      "numPassengers": 1,
+      "outputFolder": "output/sardynia-sierpień-2026-ryanair"
+    },
+    "sardynia-sierpien-2026-wizzair": {
+      "airlines": ["wizzair"],
+      "origins": ["KTW", "POZ", "WMI"],
+      "destinations": ["CAG", "OLB", "AHO"],
+      "departureDateRange": ["2026-08-01", "2026-08-15"],
+      "arrivalDateRange": ["2026-08-08", "2026-08-23"],
+      "numPassengers": 1,
+      "outputFolder": "output/sardynia-sierpień-2026-wizzair"
     }
   }
 }

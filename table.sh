@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/bin/zsh
 
 # Skrypt do generowania ładnej tabelki z wyników
 # Użycie: ./table.sh <nazwa-konfiguracji>

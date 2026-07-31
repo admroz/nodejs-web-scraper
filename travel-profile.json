@@ -1,0 +1,55 @@
+{
+  "homeCity": "Bydgoszcz",
+  "carTravel": {
+    "earliestHomeDeparture": "06:00",
+    "latestHomeArrival": "24:00",
+    "roadBufferPercent": 25,
+    "minimumRoadBufferMinutes": 30,
+    "airportArrivalLeadMinutes": 120,
+    "parkingToTerminalMinutes": 30,
+    "arrivalToCarMinutes": 45
+  },
+  "hotel": {
+    "estimatedCostPlnRange": [200, 300]
+  },
+  "defaultParty": {
+    "passengers": 2,
+    "checkedBags": 2
+  },
+  "baggage": {
+    "chargedPerBagPerFlight": true,
+    "updatedAt": "2026-07-23",
+    "refreshAfterDays": 90,
+    "airlines": {
+      "ryanair": {
+        "weightKg": 20,
+        "estimatedCostPln": 170,
+        "estimatedCostPlnRange": [80, 255],
+        "source": "https://www.ryanair.com/gb/en/useful-info/help-centre/terms-and-conditions"
+      },
+      "wizzair": {
+        "weightKg": 20,
+        "estimatedCostPln": 190,
+        "estimatedCostPlnRange": [100, 300],
+        "source": "https://wizzair.com/en-gb/information-and-services/prices-discounts/all-services-fees"
+      }
+    },
+    "fallbackEstimatedCostPln": 180,
+    "fallbackEstimatedCostPlnRange": [100, 300]
+  },
+  "fuel": {
+    "type": "Pb95",
+    "pricePerLiterPln": 6.25,
+    "consumptionLitersPer100KmRange": [6.5, 8],
+    "updatedAt": "2026-07-23",
+    "refreshAfterDays": 30,
+    "source": "https://benzynamapa.pl/"
+  },
+  "timeValue": {
+    "plnPerPersonHour": 40,
+    "sensitivityRangePlnPerPersonHour": [25, 60],
+    "countOnlyDifferenceBetweenOptions": true,
+    "note": "Wartość porównawcza, nie wydatek. Pokazuje, ile warto dopłacić za krótszy łączny czas dojazdu wszystkich podróżnych."
+  },
+  "parkingRefreshAfterDays": 90
+}

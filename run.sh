@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/bin/zsh
 
 # Prosty skrypt do uruchamiania scrapera z konfiguracją
 # Użycie: ./run.sh <nazwa-konfiguracji>

@@ -1,16 +1,100 @@
 {
   "airports": {
-    "BZG": { "city": "Bydgoszcz", "country": "Polska" },
-    "GDN": { "city": "Gdańsk", "country": "Polska" },
-    "POZ": { "city": "Poznań", "country": "Polska" },
-    "WAW": { "city": "Warszawa Okęcie", "country": "Polska" },
-    "WMI": { "city": "Warszawa Modlin", "country": "Polska" },
-    "KTW": { "city": "Katowice", "country": "Polska" },
+    "BZG": {
+      "city": "Bydgoszcz",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 5, "driveTimeMinutes": 15, "bufferedDriveTimeMinutes": 45 },
+      "parking": {
+        "estimatedCostPln": 230,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "source": "https://jmauto.bydgoszcz.pl/parkingi-strzezone/parking-lotnisko-brzozowa/"
+      }
+    },
+    "GDN": {
+      "city": "Gdańsk",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 170, "driveTimeMinutes": 120, "bufferedDriveTimeMinutes": 150 },
+      "parking": {
+        "estimatedCostPln": 85,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "source": "https://www.airport.gdansk.pl/przed-podroza/parking/cennik-parkowania"
+      }
+    },
+    "POZ": {
+      "city": "Poznań",
+      "country": "Polska",
+      "travelFromBydgoszcz": {
+        "distanceKm": 155,
+        "driveTimeMinutes": 120,
+        "bufferedDriveTimeMinutes": 150,
+        "verifiedAt": "2026-07-23",
+        "note": "Publiczne kalkulatory pokazują około 143-156 km i 1:46-2:04; zachowano konserwatywne 2:00 bazowo.",
+        "source": "https://www.airmilescalculator.com/distance/bzg-to-poz/"
+      },
+      "parking": {
+        "estimatedCostPln": 200,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "source": "https://poznanairport.pl/parking/cennik/"
+      }
+    },
+    "WAW": {
+      "city": "Warszawa Okęcie",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 305, "driveTimeMinutes": 195, "bufferedDriveTimeMinutes": 245 },
+      "parking": {
+        "estimatedCostPln": 580,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "note": "Szacunek dla oficjalnego parkingu długoterminowego; przed wyborem zawsze porównaj z parkingami zewnętrznymi.",
+        "source": "https://www.lotnisko-chopina.pl/pl/parking.html"
+      }
+    },
+    "WMI": {
+      "city": "Warszawa Modlin",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 220, "driveTimeMinutes": 195, "bufferedDriveTimeMinutes": 245 },
+      "parking": {
+        "estimatedCostPln": 125,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "source": "https://www.modlinairport.pl/sites/default/files/modlin_cennik_pa7_92x92cm_1.pdf"
+      }
+    },
+    "KTW": {
+      "city": "Katowice",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 381, "driveTimeMinutes": 205, "bufferedDriveTimeMinutes": 260 },
+      "parking": {
+        "estimatedCostPln": 139,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "note": "Cena rezerwacji online P4/P5 dla 6-8 dni.",
+        "source": "https://www.katowice-airport.com/pl/dla-pasazera/parkingi/zarezerwuj-parking"
+      }
+    },
+    "WRO": {
+      "city": "Wrocław",
+      "country": "Polska",
+      "travelFromBydgoszcz": { "distanceKm": 284, "driveTimeMinutes": 180, "bufferedDriveTimeMinutes": 225 },
+      "parking": {
+        "estimatedCostPln": 119,
+        "durationDays": 7,
+        "updatedAt": "2026-07-23",
+        "source": "https://airport.wroclaw.pl/pasazer/odlatuje/parking/cennik-parkingu/"
+      }
+    },
     "STN": { "city": "Londyn Stansted", "country": "Wielka Brytania" },
     "LTN": { "city": "Londyn Luton", "country": "Wielka Brytania" },
+    "EDI": { "city": "Edynburg", "country": "Wielka Brytania" },
+    "BIO": { "city": "Bilbao", "country": "Hiszpania" },
     "BRI": { "city": "Bari", "country": "Włochy" },
     "BDS": { "city": "Brindisi", "country": "Włochy" },
     "BGY": { "city": "Bergamo", "country": "Włochy" },
+    "CTA": { "city": "Katania", "country": "Włochy (Sycylia)" },
+    "PMO": { "city": "Palermo", "country": "Włochy (Sycylia)" },
     "PSA": { "city": "Piza", "country": "Włochy" },
     "FLR": { "city": "Florencja", "country": "Włochy" },
     "MLA": { "city": "Malta", "country": "Malta" },

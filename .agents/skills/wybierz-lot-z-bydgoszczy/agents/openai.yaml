@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wybór lotu z Bydgoszczy"
+  short_description: "Porównuje pełny koszt i wygodę wariantów lotu"
+  default_prompt: "Użyj $wybierz-lot-z-bydgoszczy, aby przeanalizować najnowszy plik CSV i wskazać najlepsze warianty podróży."
